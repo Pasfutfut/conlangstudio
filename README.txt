@@ -1,17 +1,30 @@
-<div align="center">
-  <img src="icon.png" width="96" alt="App icon">
-  <h1>Conlang Studio</h1>
-  <p>A conlang creation site.</p>
-  <a href="https://github.com/Pasfutfut/conlangstudio/releases">Releases</a> ·
-  <a href="LICENSE">GPLv3</a>
-</div>
+<p align="center">
+  <img src="assets/icon.png" alt="conlang logo" width="150">
+</p>
+
+<p align="center">
+  <img src="https://img.shields.io/github/v/release/USER/REPO?style=for-the-badge" alt="Release">
+  <img src="https://img.shields.io/github/license/USER/REPO?style=for-the-badge" alt="License">
+  <img src="https://img.shields.io/badge/Liberapay-F6C915?style=for-the-badge&logo=liberapay&logoColor=black" alt="Liberapay">
+</p>
+
+<p align="center">
+  <strong>A conlang site with lessons, TTS pronunciation, quests, and encrypted sync.</strong>
+</p>
+
+# Conlang Studio
+
+Lessons, grammar, quests, custom sound packs, and Google sync in one place.
 
 ## Install
 
-### Obtainium (Android)
-[![Obtainium](https://raw.githubusercontent.com/ImranR98/Obtainium/main/assets/graphics/badge_obtainium.png)](https://apps.obtainium.imranr.dev/redirect?r=obtainium://add/https://github.com/Pasfutfut/conlangstudio)
+### Obtainium
 
-Or grab the build from [Releases](https://github.com/Pasfutfut/conlangstudio/releases/latest).
+<a href="https://apps.obtainium.imranr.dev/redirect?r=obtainium://add/https://github.com/Pasfutfut/conlangstudio">
+  <img src="https://raw.githubusercontent.com/ImranR98/Obtainium/main/assets/graphics/badge_obtainium.png" alt="Get it on Obtainium" height="52">
+</a>
+
+Or download from [Releases](https://github.com/Pasfutfut/conlangstudio/releases/latest).
 
 ## License
 
