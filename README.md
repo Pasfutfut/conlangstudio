@@ -26,6 +26,11 @@ A site and downloadable build for working on constructed languages: lessons, gra
 - **Profiles & Sync**: stats, profile cards, and optional Google sync with client-side encryption.
 - **Exports**: `.conlang`, `.conprofile`, `.conbackup`, `.consound`, `.conchar`, `.contheme`, `.conquest`, and `.contrans`.
 
+<hr>
+<i>This description is AI generated and will be modified in future</i>
+<hr>
+<br>
+
 ## Install
 
 ### Obtainium
@@ -43,6 +48,3 @@ Or download from [Releases](https://github.com/Pasfutfut/conlangstudio/releases/
 ## License
 
 GPLv3 — see [LICENSE](LICENSE).
-<br>
-<hr>
-<i>This description is AI generated and will be modified in future</i>
