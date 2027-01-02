@@ -1,3 +1,25 @@
+<div align="center">
+  <img src="icon.png" width="96" alt="App icon">
+  <h1>Conlang Studio</h1>
+  <p>A conlang creation site.</p>
+  <a href="https://github.com/Pasfutfut/conlangstudio/releases">Releases</a> ·
+  <a href="LICENSE">GPLv3</a>
+</div>
+
+## Install
+
+### Obtainium (Android)
+[![Obtainium](https://raw.githubusercontent.com/ImranR98/Obtainium/main/assets/graphics/badge_obtainium.png)](https://apps.obtainium.imranr.dev/redirect?r=obtainium://add/https://github.com/Pasfutfut/conlangstudio)
+
+Or grab the build from [Releases](https://github.com/Pasfutfut/conlangstudio/releases/latest).
+
+## License
+
+GPLv3 — see [LICENSE](LICENSE).
+
+
+
+---
 Conlang Studio — version autonome du site
 ==========================================
 
