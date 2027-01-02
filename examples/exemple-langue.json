@@ -1,0 +1,734 @@
+{
+  "type": "conlang-language",
+  "version": 2,
+  "exportedAt": "2027-01-01",
+  "language": {
+    "version": 2,
+    "units": [
+      { "id": "unit-1", "title": "First words", "color": "amber", "lessonIds": ["lesson-1", "lesson-2"] },
+      { "id": "unit-2", "title": "People and things", "color": "sky", "lessonIds": ["lesson-3", "lesson-4"] },
+      { "id": "unit-3", "title": "Talking in the present", "color": "emerald", "lessonIds": ["lesson-5", "lesson-6", "lesson-7"] },
+      { "id": "unit-4", "title": "Building words", "color": "violet", "lessonIds": ["lesson-8"] }
+    ],
+    "dictionaries": [{ "id": "dict-main", "name": "Spanish words", "color": "violet" }],
+    "activeDictionaryId": "dict-main",
+    "classes": [
+      { "id": "class-nouns", "name": "Nouns", "description": "Things, places and people.", "templateId": null, "grammarId": "gram-main" },
+      { "id": "class-verbs-ar", "name": "Verbs in -ar", "description": "The largest group of Spanish verbs.", "templateId": "tpl-ar", "grammarId": "gram-main" },
+      { "id": "class-verbs", "name": "Other verbs", "description": "Verbs in -er and -ir, and the irregular ones.", "templateId": "tpl-otros", "grammarId": "gram-main" },
+      { "id": "class-adjectives", "name": "Adjectives", "description": "Qualities. They come after the noun.", "templateId": null, "grammarId": "gram-main" },
+      { "id": "class-expressions", "name": "Greetings and expressions", "description": "Whole phrases used as they are.", "templateId": null, "grammarId": "gram-main" }
+    ],
+    "grammars": [
+      {
+        "id": "gram-main",
+        "name": "Spanish basics",
+        "categories": [
+          {
+            "id": "cat-persona",
+            "name": "Person",
+            "description": "Who does the action.",
+            "values": [
+              { "id": "val-yo", "name": "yo" },
+              { "id": "val-tu", "name": "tú" },
+              { "id": "val-el", "name": "él / ella" }
+            ]
+          },
+          {
+            "id": "cat-temps",
+            "name": "Tense",
+            "description": "When the action happens.",
+            "values": [
+              { "id": "val-present", "name": "present" },
+              { "id": "val-past", "name": "past" }
+            ]
+          }
+        ],
+        "templates": [
+          {
+            "id": "tpl-ar",
+            "name": "Verbs in -ar",
+            "categoryIds": ["cat-persona", "cat-temps"],
+            "exampleWord": "hablar",
+            "rules": [
+              {
+                "id": "rule-pres-yo",
+                "name": "present · yo",
+                "cellMode": "selected",
+                "cellConditions": [
+                  { "categoryId": "cat-persona", "valueId": "val-yo", "join": "and" },
+                  { "categoryId": "cat-temps", "valueId": "val-present", "join": "and" }
+                ],
+                "conditions": [{ "type": "endsWith", "value": "ar" }],
+                "actions": [{ "type": "replaceEnd", "from": "ar", "to": "o" }]
+              },
+              {
+                "id": "rule-pres-tu",
+                "name": "present · tú",
+                "cellMode": "selected",
+                "cellConditions": [
+                  { "categoryId": "cat-persona", "valueId": "val-tu", "join": "and" },
+                  { "categoryId": "cat-temps", "valueId": "val-present", "join": "and" }
+                ],
+                "conditions": [{ "type": "endsWith", "value": "ar" }],
+                "actions": [{ "type": "replaceEnd", "from": "ar", "to": "as" }]
+              },
+              {
+                "id": "rule-pres-el",
+                "name": "present · él",
+                "cellMode": "selected",
+                "cellConditions": [
+                  { "categoryId": "cat-persona", "valueId": "val-el", "join": "and" },
+                  { "categoryId": "cat-temps", "valueId": "val-present", "join": "and" }
+                ],
+                "conditions": [{ "type": "endsWith", "value": "ar" }],
+                "actions": [{ "type": "replaceEnd", "from": "ar", "to": "a" }]
+              },
+              {
+                "id": "rule-past-yo",
+                "name": "past · yo",
+                "cellMode": "selected",
+                "cellConditions": [
+                  { "categoryId": "cat-persona", "valueId": "val-yo", "join": "and" },
+                  { "categoryId": "cat-temps", "valueId": "val-past", "join": "and" }
+                ],
+                "conditions": [{ "type": "endsWith", "value": "ar" }],
+                "actions": [{ "type": "replaceEnd", "from": "ar", "to": "é" }]
+              },
+              {
+                "id": "rule-past-tu",
+                "name": "past · tú",
+                "cellMode": "selected",
+                "cellConditions": [
+                  { "categoryId": "cat-persona", "valueId": "val-tu", "join": "and" },
+                  { "categoryId": "cat-temps", "valueId": "val-past", "join": "and" }
+                ],
+                "conditions": [{ "type": "endsWith", "value": "ar" }],
+                "actions": [{ "type": "replaceEnd", "from": "ar", "to": "aste" }]
+              },
+              {
+                "id": "rule-past-el",
+                "name": "past · él",
+                "cellMode": "selected",
+                "cellConditions": [
+                  { "categoryId": "cat-persona", "valueId": "val-el", "join": "and" },
+                  { "categoryId": "cat-temps", "valueId": "val-past", "join": "and" }
+                ],
+                "conditions": [{ "type": "endsWith", "value": "ar" }],
+                "actions": [{ "type": "replaceEnd", "from": "ar", "to": "ó" }]
+              }
+            ]
+          },
+          {
+            "id": "tpl-otros",
+            "name": "Verbs in -er and -ir",
+            "categoryIds": ["cat-persona", "cat-temps"],
+            "exampleWord": "comer",
+            "rules": [
+              {"id":"rule-ser-present-yo","name":"ser · present · yo","cellMode":"selected","cellConditions":[{"categoryId":"cat-persona","valueId":"val-yo","join":"and"},{"categoryId":"cat-temps","valueId":"val-present","join":"and"}],"conditions":[{"type":"equals","value":"ser"}],"actions":[{"type":"replaceEnd","from":"ser","to":"soy"}]},
+              {"id":"rule-ser-present-tu","name":"ser · present · tú","cellMode":"selected","cellConditions":[{"categoryId":"cat-persona","valueId":"val-tu","join":"and"},{"categoryId":"cat-temps","valueId":"val-present","join":"and"}],"conditions":[{"type":"equals","value":"ser"}],"actions":[{"type":"replaceEnd","from":"ser","to":"eres"}]},
+              {"id":"rule-ser-present-el","name":"ser · present · él","cellMode":"selected","cellConditions":[{"categoryId":"cat-persona","valueId":"val-el","join":"and"},{"categoryId":"cat-temps","valueId":"val-present","join":"and"}],"conditions":[{"type":"equals","value":"ser"}],"actions":[{"type":"replaceEnd","from":"ser","to":"es"}]},
+              {"id":"rule-ser-past-yo","name":"ser · past · yo","cellMode":"selected","cellConditions":[{"categoryId":"cat-persona","valueId":"val-yo","join":"and"},{"categoryId":"cat-temps","valueId":"val-past","join":"and"}],"conditions":[{"type":"equals","value":"ser"}],"actions":[{"type":"replaceEnd","from":"ser","to":"fui"}]},
+              {"id":"rule-ser-past-tu","name":"ser · past · tú","cellMode":"selected","cellConditions":[{"categoryId":"cat-persona","valueId":"val-tu","join":"and"},{"categoryId":"cat-temps","valueId":"val-past","join":"and"}],"conditions":[{"type":"equals","value":"ser"}],"actions":[{"type":"replaceEnd","from":"ser","to":"fuiste"}]},
+              {"id":"rule-ser-past-el","name":"ser · past · él","cellMode":"selected","cellConditions":[{"categoryId":"cat-persona","valueId":"val-el","join":"and"},{"categoryId":"cat-temps","valueId":"val-past","join":"and"}],"conditions":[{"type":"equals","value":"ser"}],"actions":[{"type":"replaceEnd","from":"ser","to":"fue"}]},
+              {"id":"rule-estar-present-yo","name":"estar · present · yo","cellMode":"selected","cellConditions":[{"categoryId":"cat-persona","valueId":"val-yo","join":"and"},{"categoryId":"cat-temps","valueId":"val-present","join":"and"}],"conditions":[{"type":"equals","value":"estar"}],"actions":[{"type":"replaceEnd","from":"estar","to":"estoy"}]},
+              {"id":"rule-estar-present-tu","name":"estar · present · tú","cellMode":"selected","cellConditions":[{"categoryId":"cat-persona","valueId":"val-tu","join":"and"},{"categoryId":"cat-temps","valueId":"val-present","join":"and"}],"conditions":[{"type":"equals","value":"estar"}],"actions":[{"type":"replaceEnd","from":"estar","to":"estás"}]},
+              {"id":"rule-estar-present-el","name":"estar · present · él","cellMode":"selected","cellConditions":[{"categoryId":"cat-persona","valueId":"val-el","join":"and"},{"categoryId":"cat-temps","valueId":"val-present","join":"and"}],"conditions":[{"type":"equals","value":"estar"}],"actions":[{"type":"replaceEnd","from":"estar","to":"está"}]},
+              {"id":"rule-estar-past-yo","name":"estar · past · yo","cellMode":"selected","cellConditions":[{"categoryId":"cat-persona","valueId":"val-yo","join":"and"},{"categoryId":"cat-temps","valueId":"val-past","join":"and"}],"conditions":[{"type":"equals","value":"estar"}],"actions":[{"type":"replaceEnd","from":"estar","to":"estuve"}]},
+              {"id":"rule-estar-past-tu","name":"estar · past · tú","cellMode":"selected","cellConditions":[{"categoryId":"cat-persona","valueId":"val-tu","join":"and"},{"categoryId":"cat-temps","valueId":"val-past","join":"and"}],"conditions":[{"type":"equals","value":"estar"}],"actions":[{"type":"replaceEnd","from":"estar","to":"estuviste"}]},
+              {"id":"rule-estar-past-el","name":"estar · past · él","cellMode":"selected","cellConditions":[{"categoryId":"cat-persona","valueId":"val-el","join":"and"},{"categoryId":"cat-temps","valueId":"val-past","join":"and"}],"conditions":[{"type":"equals","value":"estar"}],"actions":[{"type":"replaceEnd","from":"estar","to":"estuvo"}]},
+              {"id":"rule-ir-present-yo","name":"ir · present · yo","cellMode":"selected","cellConditions":[{"categoryId":"cat-persona","valueId":"val-yo","join":"and"},{"categoryId":"cat-temps","valueId":"val-present","join":"and"}],"conditions":[{"type":"equals","value":"ir"}],"actions":[{"type":"replaceEnd","from":"ir","to":"voy"}]},
+              {"id":"rule-ir-present-tu","name":"ir · present · tú","cellMode":"selected","cellConditions":[{"categoryId":"cat-persona","valueId":"val-tu","join":"and"},{"categoryId":"cat-temps","valueId":"val-present","join":"and"}],"conditions":[{"type":"equals","value":"ir"}],"actions":[{"type":"replaceEnd","from":"ir","to":"vas"}]},
+              {"id":"rule-ir-present-el","name":"ir · present · él","cellMode":"selected","cellConditions":[{"categoryId":"cat-persona","valueId":"val-el","join":"and"},{"categoryId":"cat-temps","valueId":"val-present","join":"and"}],"conditions":[{"type":"equals","value":"ir"}],"actions":[{"type":"replaceEnd","from":"ir","to":"va"}]},
+              {"id":"rule-ir-past-yo","name":"ir · past · yo","cellMode":"selected","cellConditions":[{"categoryId":"cat-persona","valueId":"val-yo","join":"and"},{"categoryId":"cat-temps","valueId":"val-past","join":"and"}],"conditions":[{"type":"equals","value":"ir"}],"actions":[{"type":"replaceEnd","from":"ir","to":"fui"}]},
+              {"id":"rule-ir-past-tu","name":"ir · past · tú","cellMode":"selected","cellConditions":[{"categoryId":"cat-persona","valueId":"val-tu","join":"and"},{"categoryId":"cat-temps","valueId":"val-past","join":"and"}],"conditions":[{"type":"equals","value":"ir"}],"actions":[{"type":"replaceEnd","from":"ir","to":"fuiste"}]},
+              {"id":"rule-ir-past-el","name":"ir · past · él","cellMode":"selected","cellConditions":[{"categoryId":"cat-persona","valueId":"val-el","join":"and"},{"categoryId":"cat-temps","valueId":"val-past","join":"and"}],"conditions":[{"type":"equals","value":"ir"}],"actions":[{"type":"replaceEnd","from":"ir","to":"fue"}]},
+              {"id":"rule-tener-present-yo","name":"tener · present · yo","cellMode":"selected","cellConditions":[{"categoryId":"cat-persona","valueId":"val-yo","join":"and"},{"categoryId":"cat-temps","valueId":"val-present","join":"and"}],"conditions":[{"type":"equals","value":"tener"}],"actions":[{"type":"replaceEnd","from":"tener","to":"tengo"}]},
+              {"id":"rule-tener-present-tu","name":"tener · present · tú","cellMode":"selected","cellConditions":[{"categoryId":"cat-persona","valueId":"val-tu","join":"and"},{"categoryId":"cat-temps","valueId":"val-present","join":"and"}],"conditions":[{"type":"equals","value":"tener"}],"actions":[{"type":"replaceEnd","from":"tener","to":"tienes"}]},
+              {"id":"rule-tener-present-el","name":"tener · present · él","cellMode":"selected","cellConditions":[{"categoryId":"cat-persona","valueId":"val-el","join":"and"},{"categoryId":"cat-temps","valueId":"val-present","join":"and"}],"conditions":[{"type":"equals","value":"tener"}],"actions":[{"type":"replaceEnd","from":"tener","to":"tiene"}]},
+              {"id":"rule-tener-past-yo","name":"tener · past · yo","cellMode":"selected","cellConditions":[{"categoryId":"cat-persona","valueId":"val-yo","join":"and"},{"categoryId":"cat-temps","valueId":"val-past","join":"and"}],"conditions":[{"type":"equals","value":"tener"}],"actions":[{"type":"replaceEnd","from":"tener","to":"tuve"}]},
+              {"id":"rule-tener-past-tu","name":"tener · past · tú","cellMode":"selected","cellConditions":[{"categoryId":"cat-persona","valueId":"val-tu","join":"and"},{"categoryId":"cat-temps","valueId":"val-past","join":"and"}],"conditions":[{"type":"equals","value":"tener"}],"actions":[{"type":"replaceEnd","from":"tener","to":"tuviste"}]},
+              {"id":"rule-tener-past-el","name":"tener · past · él","cellMode":"selected","cellConditions":[{"categoryId":"cat-persona","valueId":"val-el","join":"and"},{"categoryId":"cat-temps","valueId":"val-past","join":"and"}],"conditions":[{"type":"equals","value":"tener"}],"actions":[{"type":"replaceEnd","from":"tener","to":"tuvo"}]},
+              {"id":"rule-ver-present-yo","name":"ver · present · yo","cellMode":"selected","cellConditions":[{"categoryId":"cat-persona","valueId":"val-yo","join":"and"},{"categoryId":"cat-temps","valueId":"val-present","join":"and"}],"conditions":[{"type":"equals","value":"ver"}],"actions":[{"type":"replaceEnd","from":"ver","to":"veo"}]},
+              {"id":"rule-ver-present-tu","name":"ver · present · tú","cellMode":"selected","cellConditions":[{"categoryId":"cat-persona","valueId":"val-tu","join":"and"},{"categoryId":"cat-temps","valueId":"val-present","join":"and"}],"conditions":[{"type":"equals","value":"ver"}],"actions":[{"type":"replaceEnd","from":"ver","to":"ves"}]},
+              {"id":"rule-ver-present-el","name":"ver · present · él","cellMode":"selected","cellConditions":[{"categoryId":"cat-persona","valueId":"val-el","join":"and"},{"categoryId":"cat-temps","valueId":"val-present","join":"and"}],"conditions":[{"type":"equals","value":"ver"}],"actions":[{"type":"replaceEnd","from":"ver","to":"ve"}]},
+              {"id":"rule-ver-past-yo","name":"ver · past · yo","cellMode":"selected","cellConditions":[{"categoryId":"cat-persona","valueId":"val-yo","join":"and"},{"categoryId":"cat-temps","valueId":"val-past","join":"and"}],"conditions":[{"type":"equals","value":"ver"}],"actions":[{"type":"replaceEnd","from":"ver","to":"vi"}]},
+              {"id":"rule-ver-past-tu","name":"ver · past · tú","cellMode":"selected","cellConditions":[{"categoryId":"cat-persona","valueId":"val-tu","join":"and"},{"categoryId":"cat-temps","valueId":"val-past","join":"and"}],"conditions":[{"type":"equals","value":"ver"}],"actions":[{"type":"replaceEnd","from":"ver","to":"viste"}]},
+              {"id":"rule-ver-past-el","name":"ver · past · él","cellMode":"selected","cellConditions":[{"categoryId":"cat-persona","valueId":"val-el","join":"and"},{"categoryId":"cat-temps","valueId":"val-past","join":"and"}],"conditions":[{"type":"equals","value":"ver"}],"actions":[{"type":"replaceEnd","from":"ver","to":"vio"}]},
+              {"id":"rule-erir-present-yo","name":"present · yo (verbs in -er and -ir)","cellMode":"selected","cellConditions":[{"categoryId":"cat-persona","valueId":"val-yo","join":"and"},{"categoryId":"cat-temps","valueId":"val-present","join":"and"}],"conditions":[{"type":"endsWith","value":"er","join":"or"},{"type":"endsWith","value":"ir"}],"conditionJoin":"or","actions":[{"type":"replaceEnd","from":"er","to":"o"},{"type":"replaceEnd","from":"ir","to":"o"}]},
+              {"id":"rule-erir-present-tu","name":"present · tú (verbs in -er and -ir)","cellMode":"selected","cellConditions":[{"categoryId":"cat-persona","valueId":"val-tu","join":"and"},{"categoryId":"cat-temps","valueId":"val-present","join":"and"}],"conditions":[{"type":"endsWith","value":"er","join":"or"},{"type":"endsWith","value":"ir"}],"conditionJoin":"or","actions":[{"type":"replaceEnd","from":"er","to":"es"},{"type":"replaceEnd","from":"ir","to":"es"}]},
+              {"id":"rule-erir-present-el","name":"present · él (verbs in -er and -ir)","cellMode":"selected","cellConditions":[{"categoryId":"cat-persona","valueId":"val-el","join":"and"},{"categoryId":"cat-temps","valueId":"val-present","join":"and"}],"conditions":[{"type":"endsWith","value":"er","join":"or"},{"type":"endsWith","value":"ir"}],"conditionJoin":"or","actions":[{"type":"replaceEnd","from":"er","to":"e"},{"type":"replaceEnd","from":"ir","to":"e"}]},
+              {"id":"rule-erir-past-yo","name":"past · yo (verbs in -er and -ir)","cellMode":"selected","cellConditions":[{"categoryId":"cat-persona","valueId":"val-yo","join":"and"},{"categoryId":"cat-temps","valueId":"val-past","join":"and"}],"conditions":[{"type":"endsWith","value":"er","join":"or"},{"type":"endsWith","value":"ir"}],"conditionJoin":"or","actions":[{"type":"replaceEnd","from":"er","to":"í"},{"type":"replaceEnd","from":"ir","to":"í"}]},
+              {"id":"rule-erir-past-tu","name":"past · tú (verbs in -er and -ir)","cellMode":"selected","cellConditions":[{"categoryId":"cat-persona","valueId":"val-tu","join":"and"},{"categoryId":"cat-temps","valueId":"val-past","join":"and"}],"conditions":[{"type":"endsWith","value":"er","join":"or"},{"type":"endsWith","value":"ir"}],"conditionJoin":"or","actions":[{"type":"replaceEnd","from":"er","to":"iste"},{"type":"replaceEnd","from":"ir","to":"iste"}]},
+              {"id":"rule-erir-past-el","name":"past · él (verbs in -er and -ir)","cellMode":"selected","cellConditions":[{"categoryId":"cat-persona","valueId":"val-el","join":"and"},{"categoryId":"cat-temps","valueId":"val-past","join":"and"}],"conditions":[{"type":"endsWith","value":"er","join":"or"},{"type":"endsWith","value":"ir"}],"conditionJoin":"or","actions":[{"type":"replaceEnd","from":"er","to":"ió"},{"type":"replaceEnd","from":"ir","to":"ió"}]}
+            ]
+          }
+        ]
+      }
+    ],
+    "activeGrammarId": "gram-main",
+    "rootClasses": [],
+    "words": [
+      { "id": "w-hola", "term": "hola", "ipa": "ˈo.la", "translations": ["hello", "hi"], "classId": "class-expressions", "dictId": "dict-main", "notes": "At any time of day.", "missed": 0 },
+      { "id": "w-adios", "term": "adiós", "ipa": "aˈðjos", "translations": ["goodbye", "bye"], "classId": "class-expressions", "dictId": "dict-main", "notes": "", "missed": 0 },
+      { "id": "w-buenosdias", "term": "buenos días", "ipa": "ˈbwe.nos ˈði.as", "translations": ["good morning"], "classId": "class-expressions", "dictId": "dict-main", "notes": "Used until lunchtime.", "missed": 0 },
+      { "id": "w-buenasnoches", "term": "buenas noches", "ipa": "ˈbwe.nas ˈno.tʃes", "translations": ["good evening", "good night"], "classId": "class-expressions", "dictId": "dict-main", "notes": "A greeting in the evening, and a farewell at night.", "missed": 0 },
+      { "id": "w-gracias", "term": "gracias", "ipa": "ˈgɾa.θjas", "translations": ["thank you", "thanks"], "classId": "class-expressions", "dictId": "dict-main", "notes": "", "missed": 0 },
+      { "id": "w-porfavor", "term": "por favor", "ipa": "poɾ faˈβoɾ", "translations": ["please"], "classId": "class-expressions", "dictId": "dict-main", "notes": "", "missed": 0 },
+      { "id": "w-si", "term": "sí", "ipa": "si", "translations": ["yes"], "classId": "class-expressions", "dictId": "dict-main", "notes": "", "missed": 0 },
+      { "id": "w-no", "term": "no", "ipa": "no", "translations": ["no", "not"], "classId": "class-expressions", "dictId": "dict-main", "notes": "", "missed": 0 },
+      { "id": "w-agua", "term": "agua", "ipa": "ˈa.ɣwa", "translations": ["water"], "classId": "class-nouns", "dictId": "dict-main", "notes": "Feminine, but takes “el”: el agua.", "missed": 0 },
+      { "id": "w-tierra", "term": "tierra", "ipa": "ˈtje.ra", "translations": ["earth", "land"], "classId": "class-nouns", "dictId": "dict-main", "notes": "The ground, as opposed to the water.", "missed": 0 },
+      { "id": "w-sol", "term": "sol", "ipa": "sol", "translations": ["sun"], "classId": "class-nouns", "dictId": "dict-main", "notes": "", "missed": 0 },
+      { "id": "w-luna", "term": "luna", "ipa": "ˈlu.na", "translations": ["moon"], "classId": "class-nouns", "dictId": "dict-main", "notes": "", "missed": 0 },
+      { "id": "w-flor", "term": "flor", "ipa": "floɾ", "translations": ["flower"], "classId": "class-nouns", "dictId": "dict-main", "notes": "", "missed": 0 },
+      { "id": "w-casa", "term": "casa", "ipa": "ˈka.sa", "translations": ["house", "home"], "classId": "class-nouns", "dictId": "dict-main", "notes": "", "missed": 0 },
+      { "id": "w-noche", "term": "noche", "ipa": "ˈno.tʃe", "translations": ["night"], "classId": "class-nouns", "dictId": "dict-main", "notes": "", "missed": 0 },
+      { "id": "w-manana", "term": "mañana", "ipa": "maˈɲa.na", "translations": ["morning", "tomorrow"], "classId": "class-nouns", "dictId": "dict-main", "notes": "The same word serves for “morning” and “tomorrow”.", "missed": 0 },
+      { "id": "w-amigo", "term": "amigo", "ipa": "aˈmi.ɣo", "translations": ["friend"], "classId": "class-nouns", "dictId": "dict-main", "notes": "amiga for a woman.", "missed": 0 },
+      { "id": "w-libro", "term": "libro", "ipa": "ˈli.βɾo", "translations": ["book"], "classId": "class-nouns", "dictId": "dict-main", "notes": "", "missed": 0 },
+      { "id": "w-mesa", "term": "mesa", "ipa": "ˈme.sa", "translations": ["table"], "classId": "class-nouns", "dictId": "dict-main", "notes": "", "missed": 0 },
+      { "id": "w-gato", "term": "gato", "ipa": "ˈga.to", "translations": ["cat"], "classId": "class-nouns", "dictId": "dict-main", "notes": "", "missed": 0 },
+      { "id": "w-perro", "term": "perro", "ipa": "ˈpe.ro", "translations": ["dog"], "classId": "class-nouns", "dictId": "dict-main", "notes": "", "missed": 0 },
+      { "id": "w-escuela", "term": "escuela", "ipa": "esˈkwe.la", "translations": ["school"], "classId": "class-nouns", "dictId": "dict-main", "notes": "", "missed": 0 },
+      { "id": "w-nino", "term": "niño", "ipa": "ˈni.ɲo", "translations": ["child", "boy"], "classId": "class-nouns", "dictId": "dict-main", "notes": "niña for a girl.", "missed": 0 },
+      { "id": "w-mujer", "term": "mujer", "ipa": "muˈxeɾ", "translations": ["woman"], "classId": "class-nouns", "dictId": "dict-main", "notes": "", "missed": 0 },
+      { "id": "w-hombre", "term": "hombre", "ipa": "ˈom.bɾe", "translations": ["man"], "classId": "class-nouns", "dictId": "dict-main", "notes": "The h is never pronounced.", "missed": 0 },
+      { "id": "w-espanol", "term": "español", "ipa": "es.paˈɲol", "translations": ["Spanish"], "classId": "class-nouns", "dictId": "dict-main", "notes": "", "missed": 0 },
+      { "id": "w-hablar", "term": "hablar", "ipa": "aˈβlaɾ", "translations": ["to speak", "to talk"], "classId": "class-verbs-ar", "dictId": "dict-main", "notes": "", "missed": 0 },
+      { "id": "w-amar", "term": "amar", "ipa": "aˈmaɾ", "translations": ["to love"], "classId": "class-verbs-ar", "dictId": "dict-main", "notes": "", "missed": 0 },
+      { "id": "w-cantar", "term": "cantar", "ipa": "kanˈtaɾ", "translations": ["to sing"], "classId": "class-verbs-ar", "dictId": "dict-main", "notes": "", "missed": 0 },
+      { "id": "w-estudiar", "term": "estudiar", "ipa": "es.tuˈðjaɾ", "translations": ["to study"], "classId": "class-verbs-ar", "dictId": "dict-main", "notes": "", "missed": 0 },
+      { "id": "w-trabajar", "term": "trabajar", "ipa": "tɾa.βaˈxaɾ", "translations": ["to work"], "classId": "class-verbs-ar", "dictId": "dict-main", "notes": "", "missed": 0 },
+      { "id": "w-comprar", "term": "comprar", "ipa": "komˈpɾaɾ", "translations": ["to buy"], "classId": "class-verbs-ar", "dictId": "dict-main", "notes": "", "missed": 0 },
+      { "id": "w-ver", "term": "ver", "ipa": "beɾ", "translations": ["to see"], "classId": "class-verbs", "dictId": "dict-main", "notes": "", "forms": [{ "key": "cat-persona=val-yo|cat-temps=val-present", "label": "yo · present", "form": "veo", "ipa": "", "source": "manual" }, { "key": "cat-persona=val-tu|cat-temps=val-present", "label": "tú · present", "form": "ves", "ipa": "", "source": "manual" }, { "key": "cat-persona=val-el|cat-temps=val-present", "label": "él / ella · present", "form": "ve", "ipa": "", "source": "manual" }, { "key": "cat-persona=val-yo|cat-temps=val-past", "label": "yo · past", "form": "vi", "ipa": "", "source": "manual" }, { "key": "cat-persona=val-tu|cat-temps=val-past", "label": "tú · past", "form": "viste", "ipa": "", "source": "manual" }, { "key": "cat-persona=val-el|cat-temps=val-past", "label": "él / ella · past", "form": "vio", "ipa": "", "source": "manual" }], "missed": 0 },
+      { "id": "w-comer", "term": "comer", "ipa": "koˈmeɾ", "translations": ["to eat"], "classId": "class-verbs", "dictId": "dict-main", "notes": "", "forms": [{ "key": "cat-persona=val-yo|cat-temps=val-present", "label": "yo · present", "form": "como", "ipa": "", "source": "manual" }, { "key": "cat-persona=val-tu|cat-temps=val-present", "label": "tú · present", "form": "comes", "ipa": "", "source": "manual" }, { "key": "cat-persona=val-el|cat-temps=val-present", "label": "él / ella · present", "form": "come", "ipa": "", "source": "manual" }, { "key": "cat-persona=val-yo|cat-temps=val-past", "label": "yo · past", "form": "comí", "ipa": "", "source": "manual" }, { "key": "cat-persona=val-tu|cat-temps=val-past", "label": "tú · past", "form": "comiste", "ipa": "", "source": "manual" }, { "key": "cat-persona=val-el|cat-temps=val-past", "label": "él / ella · past", "form": "comió", "ipa": "", "source": "manual" }], "missed": 0 },
+      { "id": "w-vivir", "term": "vivir", "ipa": "biˈβiɾ", "translations": ["to live"], "classId": "class-verbs", "dictId": "dict-main", "notes": "", "forms": [{ "key": "cat-persona=val-yo|cat-temps=val-present", "label": "yo · present", "form": "vivo", "ipa": "", "source": "manual" }, { "key": "cat-persona=val-tu|cat-temps=val-present", "label": "tú · present", "form": "vives", "ipa": "", "source": "manual" }, { "key": "cat-persona=val-el|cat-temps=val-present", "label": "él / ella · present", "form": "vive", "ipa": "", "source": "manual" }, { "key": "cat-persona=val-yo|cat-temps=val-past", "label": "yo · past", "form": "viví", "ipa": "", "source": "manual" }, { "key": "cat-persona=val-tu|cat-temps=val-past", "label": "tú · past", "form": "viviste", "ipa": "", "source": "manual" }, { "key": "cat-persona=val-el|cat-temps=val-past", "label": "él / ella · past", "form": "vivió", "ipa": "", "source": "manual" }], "missed": 0 },
+      { "id": "w-tener", "term": "tener", "ipa": "teˈneɾ", "translations": ["to have"], "classId": "class-verbs", "dictId": "dict-main", "notes": "", "forms": [{ "key": "cat-persona=val-yo|cat-temps=val-present", "label": "yo · present", "form": "tengo", "ipa": "", "source": "manual" }, { "key": "cat-persona=val-tu|cat-temps=val-present", "label": "tú · present", "form": "tienes", "ipa": "", "source": "manual" }, { "key": "cat-persona=val-el|cat-temps=val-present", "label": "él / ella · present", "form": "tiene", "ipa": "", "source": "manual" }, { "key": "cat-persona=val-yo|cat-temps=val-past", "label": "yo · past", "form": "tuve", "ipa": "", "source": "manual" }, { "key": "cat-persona=val-tu|cat-temps=val-past", "label": "tú · past", "form": "tuviste", "ipa": "", "source": "manual" }, { "key": "cat-persona=val-el|cat-temps=val-past", "label": "él / ella · past", "form": "tuvo", "ipa": "", "source": "manual" }], "missed": 0 },
+      { "id": "w-ser", "term": "ser", "ipa": "seɾ", "translations": ["to be (identity)"], "classId": "class-verbs", "dictId": "dict-main", "notes": "Who or what something is: soy profesor.", "forms": [{ "key": "cat-persona=val-yo|cat-temps=val-present", "label": "yo · present", "form": "soy", "ipa": "", "source": "manual" }, { "key": "cat-persona=val-tu|cat-temps=val-present", "label": "tú · present", "form": "eres", "ipa": "", "source": "manual" }, { "key": "cat-persona=val-el|cat-temps=val-present", "label": "él / ella · present", "form": "es", "ipa": "", "source": "manual" }, { "key": "cat-persona=val-yo|cat-temps=val-past", "label": "yo · past", "form": "fui", "ipa": "", "source": "manual" }, { "key": "cat-persona=val-tu|cat-temps=val-past", "label": "tú · past", "form": "fuiste", "ipa": "", "source": "manual" }, { "key": "cat-persona=val-el|cat-temps=val-past", "label": "él / ella · past", "form": "fue", "ipa": "", "source": "manual" }], "missed": 0 },
+      { "id": "w-estar", "term": "estar", "ipa": "esˈtaɾ", "translations": ["to be (state, place)"], "classId": "class-verbs", "dictId": "dict-main", "notes": "Where or how something is: estoy cansado.", "forms": [{ "key": "cat-persona=val-yo|cat-temps=val-present", "label": "yo · present", "form": "estoy", "ipa": "", "source": "manual" }, { "key": "cat-persona=val-tu|cat-temps=val-present", "label": "tú · present", "form": "estás", "ipa": "", "source": "manual" }, { "key": "cat-persona=val-el|cat-temps=val-present", "label": "él / ella · present", "form": "está", "ipa": "", "source": "manual" }, { "key": "cat-persona=val-yo|cat-temps=val-past", "label": "yo · past", "form": "estuve", "ipa": "", "source": "manual" }, { "key": "cat-persona=val-tu|cat-temps=val-past", "label": "tú · past", "form": "estuviste", "ipa": "", "source": "manual" }, { "key": "cat-persona=val-el|cat-temps=val-past", "label": "él / ella · past", "form": "estuvo", "ipa": "", "source": "manual" }], "missed": 0 },
+      { "id": "w-ir", "term": "ir", "ipa": "iɾ", "translations": ["to go"], "classId": "class-verbs", "dictId": "dict-main", "notes": "", "forms": [{ "key": "cat-persona=val-yo|cat-temps=val-present", "label": "yo · present", "form": "voy", "ipa": "", "source": "manual" }, { "key": "cat-persona=val-tu|cat-temps=val-present", "label": "tú · present", "form": "vas", "ipa": "", "source": "manual" }, { "key": "cat-persona=val-el|cat-temps=val-present", "label": "él / ella · present", "form": "va", "ipa": "", "source": "manual" }, { "key": "cat-persona=val-yo|cat-temps=val-past", "label": "yo · past", "form": "fui", "ipa": "", "source": "manual" }, { "key": "cat-persona=val-tu|cat-temps=val-past", "label": "tú · past", "form": "fuiste", "ipa": "", "source": "manual" }, { "key": "cat-persona=val-el|cat-temps=val-past", "label": "él / ella · past", "form": "fue", "ipa": "", "source": "manual" }], "missed": 0 },
+      { "id": "w-bonito", "term": "bonito", "ipa": "boˈni.to", "translations": ["pretty", "nice"], "classId": "class-adjectives", "dictId": "dict-main", "notes": "", "missed": 0 },
+      { "id": "w-nuevo", "term": "nuevo", "ipa": "ˈnwe.βo", "translations": ["new"], "classId": "class-adjectives", "dictId": "dict-main", "notes": "", "missed": 0 },
+      { "id": "w-grande", "term": "grande", "ipa": "ˈgɾan.de", "translations": ["big", "large"], "classId": "class-adjectives", "dictId": "dict-main", "notes": "", "missed": 0 },
+      { "id": "w-pequeno", "term": "pequeño", "ipa": "peˈke.ɲo", "translations": ["small", "little"], "classId": "class-adjectives", "dictId": "dict-main", "notes": "", "missed": 0 },
+      { "id": "w-bueno", "term": "bueno", "ipa": "ˈbwe.no", "translations": ["good"], "classId": "class-adjectives", "dictId": "dict-main", "notes": "buen before a masculine singular noun: buen día.", "missed": 0 },
+      { "id": "w-malo", "term": "malo", "ipa": "ˈma.lo", "translations": ["bad"], "classId": "class-adjectives", "dictId": "dict-main", "notes": "", "missed": 0 },
+      { "id": "w-cansado", "term": "cansado", "ipa": "kanˈsa.ðo", "translations": ["tired"], "classId": "class-adjectives", "dictId": "dict-main", "notes": "", "missed": 0 },
+      {
+        "id": "w-terrestre",
+        "term": "terrestre",
+        "ipa": "teˈres.tɾe",
+        "translations": ["earthly"],
+        "classId": "class-adjectives",
+        "dictId": "dict-main",
+        "notes": "Belonging to the land.",
+        "missed": 0,
+        "etymology": { "kind": "derived", "parts": [{ "wordId": "w-tierra", "role": "source" }] }
+      },
+      {
+        "id": "w-acuatico",
+        "term": "acuático",
+        "ipa": "aˈkwa.ti.ko",
+        "translations": ["aquatic"],
+        "classId": "class-adjectives",
+        "dictId": "dict-main",
+        "notes": "",
+        "missed": 0,
+        "etymology": { "kind": "derived", "parts": [{ "wordId": "w-agua", "role": "source" }] }
+      }
+    ],
+    "lessons": [
+      {
+        "id": "lesson-1",
+        "title": "Greetings",
+        "dictionaryIds": [],
+        "dictionaryAccess": "default",
+        "blocks": [
+          {
+            "id": "b-1-1",
+            "type": "explanation",
+            "content": "<p>Welcome, [username]!</p><p><strong>Spanish</strong> is read almost the way it is written: every letter is pronounced, except the <em>h</em>, which is always silent.</p><p>The greetings you will need every day:</p><ul><li><span class=\"cs-conlang\">hola</span> — hello</li><li><span class=\"cs-conlang\">buenos días</span> — good morning</li><li><span class=\"cs-conlang\">buenas noches</span> — good evening, good night</li><li><span class=\"cs-conlang\">adiós</span> — goodbye</li><li><span class=\"cs-conlang\">gracias</span> — thank you</li><li><span class=\"cs-conlang\">por favor</span> — please</li></ul><p>Spanish has two ways of saying “you”: <strong>tú</strong> with friends and family, <strong>usted</strong> to be polite. Every word here is in the dictionary: tap one to see its meaning.</p>"
+          },
+          {
+            "id": "b-1-2",
+            "type": "exercise",
+            "kind": "matching",
+            "prompt": "Match each word with its meaning.",
+            "explanation": "",
+            "tolerance": "strict",
+            "characterId": null,
+            "dictionaryAccess": "default",
+            "pairs": [
+              { "conlang": "hola", "french": "hello" },
+              { "conlang": "gracias", "french": "thank you" },
+              { "conlang": "adiós", "french": "goodbye" }
+            ]
+          },
+          {
+            "id": "b-1-3",
+            "type": "exercise",
+            "kind": "mcq",
+            "prompt": "Which greeting do you use in the morning?",
+            "explanation": "",
+            "tolerance": "strict",
+            "characterId": null,
+            "dictionaryAccess": "default",
+            "choices": ["buenas noches", "buenos días", "adiós"],
+            "answerIndex": 1,
+            "lang": "conlang"
+          },
+          {
+            "id": "b-1-4",
+            "type": "exercise",
+            "kind": "translation",
+            "prompt": "Translate into Spanish.",
+            "explanation": "",
+            "tolerance": "strict",
+            "characterId": null,
+            "dictionaryAccess": "default",
+            "direction": "fr-conlang",
+            "source": "Thank you",
+            "answer": "gracias",
+            "alternatives": [],
+            "fromDictionary": false,
+            "count": 5
+          },
+          {
+            "id": "b-1-5",
+            "type": "exercise",
+            "kind": "letters",
+            "prompt": "Put the letters back in order.",
+            "explanation": "",
+            "tolerance": "strict",
+            "characterId": null,
+            "dictionaryAccess": "default",
+            "word": "hola",
+            "hint": "Hello"
+          }
+        ]
+      },
+      {
+        "id": "lesson-2",
+        "title": "Water and land",
+        "dictionaryIds": [],
+        "dictionaryAccess": "default",
+        "blocks": [
+          {
+            "id": "b-2-1",
+            "type": "explanation",
+            "content": "<p>Two elements run through the whole language: water and land.</p><p><span class=\"cs-conlang\">agua</span> (water) and <span class=\"cs-conlang\">tierra</span> (land) also build new words: <span class=\"cs-conlang\">acuático</span>, “aquatic”, and <span class=\"cs-conlang\">terrestre</span>, “earthly”.</p><p><span class=\"cs-conlang\">agua</span> is feminine but takes the article <em>el</em>, so that the two <em>a</em> sounds do not clash: <em>el agua</em>.</p>"
+          },
+          {
+            "id": "b-2-2",
+            "type": "exercise",
+            "kind": "matching",
+            "prompt": "Match each word with its meaning.",
+            "explanation": "",
+            "tolerance": "strict",
+            "characterId": null,
+            "dictionaryAccess": "default",
+            "pairs": [
+              { "conlang": "agua", "french": "water" },
+              { "conlang": "tierra", "french": "land" },
+              { "conlang": "luna", "french": "moon" }
+            ]
+          },
+          {
+            "id": "b-2-3",
+            "type": "exercise",
+            "kind": "cloze",
+            "prompt": "Complete the sentence.",
+            "explanation": "",
+            "tolerance": "strict",
+            "characterId": null,
+            "dictionaryAccess": "default",
+            "sentence": "agua ___ tierra",
+            "gapAnswers": [["y"]]
+          },
+          {
+            "id": "b-2-4",
+            "type": "exercise",
+            "kind": "truefalse",
+            "prompt": "True or false?",
+            "explanation": "",
+            "tolerance": "strict",
+            "characterId": null,
+            "dictionaryAccess": "default",
+            "statement": "“luna” means “the moon”.",
+            "answer": true
+          }
+        ]
+      },
+      {
+        "id": "lesson-3",
+        "title": "People and things",
+        "dictionaryIds": [],
+        "dictionaryAccess": "default",
+        "blocks": [
+          {
+            "id": "b-3-1",
+            "type": "explanation",
+            "content": "<p>Every Spanish noun carries a gender.</p><ul><li>Feminine: <span class=\"cs-conlang\">la casa</span>, <span class=\"cs-conlang\">la mesa</span>, <span class=\"cs-conlang\">la escuela</span></li><li>Masculine: <span class=\"cs-conlang\">el libro</span>, <span class=\"cs-conlang\">el gato</span>, <span class=\"cs-conlang\">el perro</span></li></ul><p>Most nouns in <strong>-a</strong> are feminine, most in <strong>-o</strong> masculine. To say “a” instead of “the”: <em>una casa</em>, <em>un libro</em>.</p><p>The article and the noun always agree: <em>la mujer</em>, <em>el hombre</em>, <em>el niño</em>.</p>"
+          },
+          {
+            "id": "b-3-2",
+            "type": "exercise",
+            "kind": "mcq",
+            "prompt": "Which article goes with “casa”?",
+            "explanation": "",
+            "tolerance": "strict",
+            "characterId": null,
+            "dictionaryAccess": "default",
+            "choices": ["el", "la", "los"],
+            "answerIndex": 1,
+            "lang": "conlang"
+          },
+          {
+            "id": "b-3-3",
+            "type": "exercise",
+            "kind": "translation",
+            "prompt": "Translate into Spanish.",
+            "explanation": "",
+            "tolerance": "strict",
+            "characterId": null,
+            "dictionaryAccess": "default",
+            "direction": "fr-conlang",
+            "source": "the dog",
+            "answer": "el perro",
+            "alternatives": [],
+            "fromDictionary": false,
+            "count": 5
+          },
+          {
+            "id": "b-3-4",
+            "type": "exercise",
+            "kind": "matching",
+            "prompt": "Match each word with its meaning.",
+            "explanation": "",
+            "tolerance": "strict",
+            "characterId": null,
+            "dictionaryAccess": "default",
+            "pairs": [
+              { "conlang": "libro", "french": "book" },
+              { "conlang": "mesa", "french": "table" },
+              { "conlang": "escuela", "french": "school" },
+              { "conlang": "niño", "french": "child" }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "lesson-4",
+        "title": "Adjectives and colours",
+        "dictionaryIds": [],
+        "dictionaryAccess": "default",
+        "blocks": [
+          {
+            "id": "b-4-1",
+            "type": "explanation",
+            "content": "<p>In Spanish the adjective usually comes <strong>after</strong> the noun: <span class=\"cs-conlang\">casa bonita</span>, “a pretty house”.</p><p>Useful adjectives: <span class=\"cs-conlang\">bonito</span> (pretty), <span class=\"cs-conlang\">nuevo</span> (new), <span class=\"cs-conlang\">grande</span> (big), <span class=\"cs-conlang\">pequeño</span> (small), <span class=\"cs-conlang\">bueno</span> (good), <span class=\"cs-conlang\">malo</span> (bad).</p><p>The adjective follows the noun in gender too: <em>un libro nuevo</em>, <em>una casa nueva</em>.</p>"
+          },
+          {
+            "id": "b-4-2",
+            "type": "exercise",
+            "kind": "mcq",
+            "prompt": "Which adjective means “small”?",
+            "explanation": "",
+            "tolerance": "strict",
+            "characterId": null,
+            "dictionaryAccess": "default",
+            "choices": ["grande", "pequeño", "nuevo"],
+            "answerIndex": 1,
+            "lang": "conlang"
+          },
+          {
+            "id": "b-4-3",
+            "type": "exercise",
+            "kind": "tiles",
+            "prompt": "Put the words in order: “a big house”.",
+            "explanation": "",
+            "tolerance": "strict",
+            "characterId": null,
+            "dictionaryAccess": "default",
+            "sentence": "casa grande",
+            "extra": ["agua"]
+          },
+          {
+            "id": "b-4-4",
+            "type": "exercise",
+            "kind": "translation",
+            "prompt": "Translate into Spanish.",
+            "explanation": "",
+            "tolerance": "strict",
+            "characterId": null,
+            "dictionaryAccess": "default",
+            "direction": "fr-conlang",
+            "source": "the big house",
+            "answer": "la casa grande",
+            "alternatives": ["casa grande"],
+            "fromDictionary": false,
+            "count": 5
+          }
+        ]
+      },
+      {
+        "id": "lesson-5",
+        "title": "Day and night",
+        "dictionaryIds": [],
+        "dictionaryAccess": "default",
+        "blocks": [
+          {
+            "id": "b-5-1",
+            "type": "explanation",
+            "content": "<p>Time passing: <span class=\"cs-conlang\">mañana</span> (morning, and also “tomorrow”), <span class=\"cs-conlang\">noche</span> (night), <span class=\"cs-conlang\">sol</span> (sun) and <span class=\"cs-conlang\">luna</span> (moon).</p><p>Everyday verbs: <span class=\"cs-conlang\">ver</span> (to see), <span class=\"cs-conlang\">comer</span> (to eat), <span class=\"cs-conlang\">vivir</span> (to live), <span class=\"cs-conlang\">tener</span> (to have).</p><p><em>Buenos días</em> in the morning, <em>buenas noches</em> when the sun is gone: the greeting follows the sun.</p>"
+          },
+          {
+            "id": "b-5-2",
+            "type": "exercise",
+            "kind": "truefalse",
+            "prompt": "True or false?",
+            "explanation": "",
+            "tolerance": "strict",
+            "characterId": null,
+            "dictionaryAccess": "default",
+            "statement": "“mañana” means “the night”.",
+            "answer": false
+          },
+          {
+            "id": "b-5-3",
+            "type": "exercise",
+            "kind": "matching",
+            "prompt": "Match each word with its meaning.",
+            "explanation": "",
+            "tolerance": "strict",
+            "characterId": null,
+            "dictionaryAccess": "default",
+            "pairs": [
+              { "conlang": "sol", "french": "sun" },
+              { "conlang": "noche", "french": "night" },
+              { "conlang": "mañana", "french": "morning" },
+              { "conlang": "comer", "french": "to eat" }
+            ]
+          },
+          {
+            "id": "b-5-4",
+            "type": "exercise",
+            "kind": "letters",
+            "prompt": "Put the letters back in order.",
+            "explanation": "",
+            "tolerance": "strict",
+            "characterId": null,
+            "dictionaryAccess": "default",
+            "word": "noche",
+            "hint": "Night"
+          }
+        ]
+      },
+      {
+        "id": "lesson-6",
+        "title": "The -ar verbs",
+        "dictionaryIds": [],
+        "dictionaryAccess": "default",
+        "blocks": [
+          {
+            "id": "b-6-1",
+            "type": "explanation",
+            "content": "<p>Verbs ending in <strong>-ar</strong> are the largest family in Spanish. Drop the ending, add the person:</p><p><strong>Present</strong></p><ul><li><span class=\"cs-conlang\">hablo</span> — I speak</li><li><span class=\"cs-conlang\">hablas</span> — you speak</li><li><span class=\"cs-conlang\">habla</span> — he, she speaks</li></ul><p><strong>Past</strong></p><ul><li><span class=\"cs-conlang\">hablé</span> — I spoke</li><li><span class=\"cs-conlang\">hablaste</span> — you spoke</li><li><span class=\"cs-conlang\">habló</span> — he, she spoke</li></ul><p>These rules are already written in <em>Grammar → Verbs in -ar</em>: open a verb in the dictionary and its forms are there, ready.</p>"
+          },
+          {
+            "id": "b-6-2",
+            "type": "exercise",
+            "kind": "translation",
+            "prompt": "Translate into Spanish.",
+            "explanation": "",
+            "tolerance": "strict",
+            "characterId": null,
+            "dictionaryAccess": "default",
+            "direction": "fr-conlang",
+            "source": "I speak",
+            "answer": "hablo",
+            "alternatives": [],
+            "fromDictionary": false,
+            "count": 5
+          },
+          {
+            "id": "b-6-3",
+            "type": "exercise",
+            "kind": "cloze",
+            "prompt": "Complete with the right form of “hablar”.",
+            "explanation": "",
+            "tolerance": "strict",
+            "characterId": null,
+            "dictionaryAccess": "default",
+            "sentence": "yo ___ español",
+            "gapAnswers": [["hablo"]]
+          },
+          {
+            "id": "b-6-4",
+            "type": "exercise",
+            "kind": "mcq",
+            "prompt": "Which form means “I sang”?",
+            "explanation": "",
+            "tolerance": "strict",
+            "characterId": null,
+            "dictionaryAccess": "default",
+            "choices": ["canto", "canté", "cantó"],
+            "answerIndex": 1,
+            "lang": "conlang"
+          }
+        ]
+      },
+      {
+        "id": "lesson-7",
+        "title": "Ser and estar",
+        "dictionaryIds": [],
+        "dictionaryAccess": "default",
+        "blocks": [
+          {
+            "id": "b-7-1",
+            "type": "explanation",
+            "content": "<p>Spanish has two verbs for “to be”, and they are not interchangeable.</p><p><strong><span class=\"cs-conlang\">ser</span></strong> — what something <em>is</em>, its identity:</p><ul><li><span class=\"cs-conlang\">soy</span> profesor — I am a teacher</li><li><span class=\"cs-conlang\">es</span> española — she is Spanish</li></ul><p><strong><span class=\"cs-conlang\">estar</span></strong> — where it is, how it is right now:</p><ul><li><span class=\"cs-conlang\">estoy</span> cansado — I am tired</li><li><span class=\"cs-conlang\">está</span> en casa — he is at home</li></ul><p>A good rule of thumb: if you could answer “what is it?” use <em>ser</em>; if you could answer “where?” or “how?”, use <em>estar</em>.</p>"
+          },
+          {
+            "id": "b-7-2",
+            "type": "exercise",
+            "kind": "mcq",
+            "prompt": "“___ cansado.” — I am tired.",
+            "explanation": "",
+            "tolerance": "strict",
+            "characterId": null,
+            "dictionaryAccess": "default",
+            "choices": ["Soy", "Estoy", "Es"],
+            "answerIndex": 1,
+            "lang": "conlang"
+          },
+          {
+            "id": "b-7-3",
+            "type": "exercise",
+            "kind": "truefalse",
+            "prompt": "True or false?",
+            "explanation": "",
+            "tolerance": "strict",
+            "characterId": null,
+            "dictionaryAccess": "default",
+            "statement": "“Soy profesor” uses “ser” because it tells who I am.",
+            "answer": true
+          },
+          {
+            "id": "b-7-4",
+            "type": "exercise",
+            "kind": "translation",
+            "prompt": "Translate into Spanish.",
+            "explanation": "",
+            "tolerance": "strict",
+            "characterId": null,
+            "dictionaryAccess": "default",
+            "direction": "fr-conlang",
+            "source": "I am tired",
+            "answer": "estoy cansado",
+            "alternatives": ["estoy cansada"],
+            "fromDictionary": false,
+            "count": 5
+          }
+        ]
+      },
+      {
+        "id": "lesson-8",
+        "title": "Words that build words",
+        "dictionaryIds": [],
+        "dictionaryAccess": "default",
+        "blocks": [
+          {
+            "id": "b-8-1",
+            "type": "explanation",
+            "content": "<p>A language lives by building new words.</p><p><span class=\"cs-conlang\">terrestre</span> comes from <span class=\"cs-conlang\">tierra</span>, and <span class=\"cs-conlang\">acuático</span> comes from <span class=\"cs-conlang\">agua</span>. In the dictionary, open the entry for <span class=\"cs-conlang\">tierra</span>: the <strong>Derived words</strong> section lists everything built from it, and each word is clickable.</p><p>This is where your own language begins: keep a few roots, and let the words grow from them.</p>"
+          },
+          {
+            "id": "b-8-2",
+            "type": "exercise",
+            "kind": "mcq",
+            "prompt": "Where does “terrestre” come from?",
+            "explanation": "",
+            "tolerance": "strict",
+            "characterId": null,
+            "dictionaryAccess": "default",
+            "choices": ["from tierra", "from agua", "from luna"],
+            "answerIndex": 0,
+            "lang": "fr"
+          },
+          {
+            "id": "b-8-3",
+            "type": "exercise",
+            "kind": "matching",
+            "prompt": "Match each word with its meaning.",
+            "explanation": "",
+            "tolerance": "strict",
+            "characterId": null,
+            "dictionaryAccess": "default",
+            "pairs": [
+              { "conlang": "terrestre", "french": "earthly" },
+              { "conlang": "acuático", "french": "aquatic" },
+              { "conlang": "nuevo", "french": "new" }
+            ]
+          }
+        ]
+      }
+    ],
+    "characters": [],
+    "notes": [
+      {
+        "id": "note-1",
+        "title": "Where to go next",
+        "content": "Numbers (uno, dos, tres), the colours (rojo, azul, verde), and the plural of nouns: casa → casas."
+      },
+      {
+        "id": "note-2",
+        "title": "Ideas to explore",
+        "content": "The two past tenses (hablé / hablaba), the polite “usted”, and the question mark that opens a sentence: ¿cómo estás?"
+      }
+    ],
+    "phonology": ["a", "e", "i", "o", "u", "p", "b", "t", "d", "k", "ɡ", "f", "θ", "s", "x", "m", "n", "ɲ", "l", "ʎ", "r", "ɾ", "j"],
+    "writing": {
+      "alphabet": [
+        { "id": "glyph-a", "glyph": "a", "name": "a", "ipa": "a" },
+        { "id": "glyph-b", "glyph": "b", "name": "be", "ipa": "be" },
+        { "id": "glyph-c", "glyph": "c", "name": "ce", "ipa": "θe" },
+        { "id": "glyph-d", "glyph": "d", "name": "de", "ipa": "de" },
+        { "id": "glyph-e", "glyph": "e", "name": "e", "ipa": "e" },
+        { "id": "glyph-f", "glyph": "f", "name": "efe", "ipa": "ˈe.fe" },
+        { "id": "glyph-g", "glyph": "g", "name": "ge", "ipa": "xe" },
+        { "id": "glyph-h", "glyph": "h", "name": "hache", "ipa": "ˈa.tʃe" },
+        { "id": "glyph-i", "glyph": "i", "name": "i", "ipa": "i" },
+        { "id": "glyph-j", "glyph": "j", "name": "jota", "ipa": "ˈxo.ta" },
+        { "id": "glyph-k", "glyph": "k", "name": "ka", "ipa": "ka" },
+        { "id": "glyph-l", "glyph": "l", "name": "ele", "ipa": "ˈe.le" },
+        { "id": "glyph-m", "glyph": "m", "name": "eme", "ipa": "ˈe.me" },
+        { "id": "glyph-n", "glyph": "n", "name": "ene", "ipa": "ˈe.ne" },
+        { "id": "glyph-ñ", "glyph": "ñ", "name": "eñe", "ipa": "ˈe.ɲe" },
+        { "id": "glyph-o", "glyph": "o", "name": "o", "ipa": "o" },
+        { "id": "glyph-p", "glyph": "p", "name": "pe", "ipa": "pe" },
+        { "id": "glyph-q", "glyph": "q", "name": "cu", "ipa": "ku" },
+        { "id": "glyph-r", "glyph": "r", "name": "erre", "ipa": "ˈe.re" },
+        { "id": "glyph-s", "glyph": "s", "name": "ese", "ipa": "ˈe.se" },
+        { "id": "glyph-t", "glyph": "t", "name": "te", "ipa": "te" },
+        { "id": "glyph-u", "glyph": "u", "name": "u", "ipa": "u" },
+        { "id": "glyph-v", "glyph": "v", "name": "uve", "ipa": "ˈu.βe" },
+        { "id": "glyph-w", "glyph": "w", "name": "uve doble", "ipa": "ˈu.βe ˈðo.βle" },
+        { "id": "glyph-x", "glyph": "x", "name": "equis", "ipa": "ˈe.kis" },
+        { "id": "glyph-y", "glyph": "y", "name": "ye", "ipa": "ʝe" },
+        { "id": "glyph-z", "glyph": "z", "name": "zeta", "ipa": "ˈθe.ta" }
+      ],
+      "digraphs": [
+        { "id": "dig-ch", "combo": "ch", "ipa": "tʃ" },
+        { "id": "dig-ll", "combo": "ll", "ipa": "ʎ" },
+        { "id": "dig-rr", "combo": "rr", "ipa": "r" },
+        { "id": "dig-qu", "combo": "qu", "ipa": "k" },
+        { "id": "dig-gu", "combo": "gu", "ipa": "ɡ" }
+      ],
+      "font": ""
+    },
+    "fonts": { "imported": [], "conlang": "serif", "french": "sans-serif" },
+    "progress": { "completedLessonIds": [] }
+  }
+}
