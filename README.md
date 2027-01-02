@@ -33,7 +33,19 @@ A site and downloadable build for working on constructed languages: lessons, gra
 
 ## Install
 
-### Obtainium
+### WebApp
+
+<a href="https://studio.conlang.workers.dev/">
+  <img src="https://img.shields.io/badge/Web_App-Open-0F172A?style=for-the-badge&logo=googlechrome&logoColor=white" alt="Open Web App">
+</a>
+
+### ZIP
+
+<a href="https://github.com/Pasfutfut/conlangstudio/archive/refs/heads/main.zip">
+  <img src="https://img.shields.io/badge/Download-.ZIP-2563EB?style=for-the-badge&logo=github&logoColor=white" alt="Download ZIP">
+</a>
+
+### Obtainium (beta)
 
 <a href="https://apps.obtainium.imranr.dev/redirect?r=obtainium://add/https://github.com/Pasfutfut/conlangstudio">
   <img src="https://raw.githubusercontent.com/ImranR98/Obtainium/main/assets/graphics/badge_obtainium.png" alt="Get it on Obtainium" height="52">
