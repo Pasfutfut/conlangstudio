@@ -75,6 +75,11 @@ Upload all files to the root of any static host (Netlify, GitHub Pages, nginx, A
 
 <a href="https://liberapay.com/kolito/donate"><img src="https://img.shields.io/badge/Liberapay-F6C915?style=for-the-badge&logo=liberapay&logoColor=black" alt="Liberapay"></a>
 
+## Credits
+
+- Site logo by [Magnific](https://www.flaticon.com/fr/auteurs/magnific) on [Flaticon](https://www.flaticon.com)
+- Sounds from [La Sonothèque](https://lasonotheque.org/)
+
 ## License
 
 GPLv3 — see [LICENSE](LICENSE).
