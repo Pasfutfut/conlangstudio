@@ -11,7 +11,7 @@
 </p>
 
 <p align="center">
-  <strong>An open source conlang creation website.</strong>
+  <strong>An open source conlang creation website</strong>
 </p>
 
 # Conlang Studio
@@ -26,10 +26,7 @@ A site and downloadable build for working on constructed languages: lessons, gra
 - **Profiles & Sync**: stats, profile cards, and optional Google sync with client-side encryption.
 - **Exports**: `.conlang`, `.conprofile`, `.conbackup`, `.consound`, `.conchar`, `.contheme`, `.conquest`, and `.contrans`.
 
-<hr>
 <i>This description is AI generated and will be modified in future</i>
-<hr>
-<br>
 
 ## Install
 
@@ -39,19 +36,40 @@ A site and downloadable build for working on constructed languages: lessons, gra
   <img src="https://img.shields.io/badge/Web_App-Open-0F172A?style=for-the-badge&logo=googlechrome&logoColor=white" alt="Open Web App">
 </a>
 
+Open the link above to use Conlang Studio directly in your browser. Data is stored locally in your device unless you enable Google Sync.
+
 ### ZIP
 
 <a href="https://github.com/Pasfutfut/conlangstudio/archive/refs/heads/main.zip">
   <img src="https://img.shields.io/badge/Download-.ZIP-2563EB?style=for-the-badge&logo=github&logoColor=white" alt="Download ZIP">
 </a>
 
-### Obtainium (beta)
+Standalone build archive containing the compiled app:
 
-<a href="https://apps.obtainium.imranr.dev/redirect?r=obtainium://add/https://github.com/Pasfutfut/conlangstudio">
-  <img src="https://raw.githubusercontent.com/ImranR98/Obtainium/main/assets/graphics/badge_obtainium.png" alt="Get it on Obtainium" height="52">
-</a>
+- `index.html` — entry page
+- `404.html` — fallback copy for static hosts (deep routes)
+- `assets/` — compiled JavaScript and styles
+- `manifest.json` — web app manifest
+- `sw.js` — service worker (offline cache)
+- `icon.png` — site and app icon
+- `sounds/` — default UI sounds
+- `examples/` — example language
 
-Or download from [Releases](https://github.com/Pasfutfut/conlangstudio/releases/latest).
+#### Run locally
+
+1. Extract the archive.
+2. Start a local server inside the folder:
+
+   ```bash
+   python3 -m http.server 8080
+   ```
+
+   (or `npx serve .`)
+3. Open `http://localhost:8080` in your browser.
+
+#### Self-host
+
+Upload all files to the root of any static host (Netlify, GitHub Pages, nginx, Apache, etc.). No backend is required; all data stays in the user's browser.
 
 ## Support
 
